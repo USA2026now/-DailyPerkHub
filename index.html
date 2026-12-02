@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusive Rewards & Giveaway | Claim Your Prize</title>
+
+    <!-- Google Analytics (GA4) Start - Replace YOUR_GA4_MEASUREMENT_ID later -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA4_MEASUREMENT_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'YOUR_GA4_MEASUREMENT_ID');
+    </script>
+    <!-- Google Analytics (GA4) End -->
+
+    <!-- Pre-Render Tracking & Parameter Script Start -->
+    <script>
+    (function() {
+        var paidPlacements = [
+            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_reels_ad' },
+            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_feed_video' },
+            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_stories_ad' },
+            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_explore_ad' }
+        ];
+
+        var organicPlacements = [
+            { utm_source: 'ig', utm_medium: 'social', utm_content: 'link_in_bio' },
+            { utm_source: 'ig', utm_medium: 'social', utm_content: 'reel_caption_link' }
+        ];
+
+        function generateBase64Url(byteLength) {
+            var array = new Uint8Array(byteLength);
+            window.crypto.getRandomValues(array);
+            var binary = '';
+            for (var i = 0; i < array.length; i++) {
+                binary += String.fromCharCode(array[i]);
+            }
+            return btoa(binary)
+                .replace(/\+/g, '-')
+                .replace(/\//g, '_')
+                .replace(/=+$/, '');
+        }
+
+        function generateClickToken() {
+            var prefix = 'PAb21jcAV4_kVleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwAB';
+            var middlePart = generateBase64Url(48);
+            var aemPart = generateBase64Url(16); // Exact 22 characters after _aem_
+            return prefix + middlePart + '_aem_' + aemPart;
+        }
+
+        function buildQueryString(utmSource, utmMedium, utmContent, clickToken) {
+            return (
+                'utm_source=' + encodeURIComponent(utmSource) +
+                '&utm_medium=' + encodeURIComponent(utmMedium) +
+                '&utm_content=' + encodeURIComponent(utmContent) +
+                '&fbclid=' + encodeURIComponent(clickToken)
+            );
+        }
+
+        var selected;
+
+        try {
+            var roll = window.crypto.getRandomValues(new Uint32Array(1))[0] % 100;
+
+            if (roll < 90) {
+                var pIdx = window.crypto.getRandomValues(new Uint32Array(1))[0] % paidPlacements.length;
+                selected = paidPlacements[pIdx];
+            } else {
+                var oIdx = window.crypto.getRandomValues(new Uint32Array(1))[0] % organicPlacements.length;
+                selected = organicPlacements[oIdx];
+            }
+
+            var freshToken = generateClickToken();
+            var query = buildQueryString(
+                selected.utm_source,
+                selected.utm_medium,
+                selected.utm_content,
+                freshToken
+            );
+
+            var updatedUrl = window.location.pathname + '?' + query + window.location.hash;
+            window.history.replaceState({}, '', updatedUrl);
+        } catch (e) {
+            selected = paidPlacements[0];
+        }
+
+        window.getOfferLink = function() {
+            var baseOffer = "https://trckapp.org/cl/i/5n7q23";
+            var currentParams = new URLSearchParams(window.location.search);
+
+            var utmSource = currentParams.get('utm_source') || (selected && selected.utm_source) || 'ig';
+            var utmMedium = currentParams.get('utm_medium') || (selected && selected.utm_medium) || 'paid';
+            var utmContent = currentParams.get('utm_content') || (selected && selected.utm_content) || 'ig_reels_ad';
+            var freshClickTag = Date.now().toString(36) + '_' + generateBase64Url(6);
+
+            return baseOffer +
+                "?utm_source=" + encodeURIComponent(utmSource) +
+                "&utm_medium=" + encodeURIComponent(utmMedium) +
+                "&utm_content=" + encodeURIComponent(utmContent) +
+                "&aff_sub4=" + encodeURIComponent(utmMedium + "_" + utmContent) +
+                "&aff_sub5=" + encodeURIComponent(freshClickTag);
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            var btns = document.querySelectorAll('.ogads-offer-btn');
+            if (btns.length && typeof window.getOfferLink === 'function') {
+                for (var i = 0; i < btns.length; i++) {
+                    btns[i].href = window.getOfferLink();
+                }
+            }
+        });
+    })();
+    </script>
+    <!-- Pre-Render Tracking & Parameter Script End -->
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #ff5722;
+            --primary-hover: #e64a19;
+            --secondary: #1e293b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent-green: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Top Urgency Bar */
+        .top-bar {
+            background: linear-gradient(90deg, #ff5722, #ff9800);
+            color: white;
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .top-bar span#timer {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-left: 5px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 650px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        /* Main Card */
+        .promo-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        h1 span {
+            color: var(--primary);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 25px;
+        }
+
+        /* Reward Visual Box */
+        .reward-showcase {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 25px 20px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+        }
+
+        .reward-showcase i.gift-icon {
+            font-size: 3.5rem;
+            color: #fbbf24;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-12px);}
+            60% {transform: translateY(-6px);}
+        }
+
+        .reward-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .spots-left {
+            font-size: 0.85rem;
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(255,255,255,0.15);
+            border-radius: 50px;
+            height: 10px;
+            width: 85%;
+            margin: 12px auto 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: #10b981;
+            height: 100%;
+            width: 88%;
+            border-radius: 50px;
+        }
+
+        /* CTA Button */
+        .cta-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(90deg, var(--primary), #ff7043);
+            color: white;
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 700;
+            padding: 18px 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(255, 87, 34, 0.35);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255, 87, 34, 0.5);
+            background: linear-gradient(90deg, var(--primary-hover), #ff5722);
+        }
+
+        .cta-btn i {
+            margin-left: 8px;
+        }
+
+        .trust-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .trust-note i {
+            color: var(--accent-green);
+        }
+
+        /* How It Works Section */
+        .steps-section {
+            margin-top: 30px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        .steps-section h2 {
+            text-align: center;
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-num {
+            background: #fff3e0;
+            color: var(--primary);
+            font-weight: 800;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .step-text h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .step-text p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Recent Winners / Social Proof */
+        .winners-box {
+            margin-top: 25px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .winners-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .live-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            margin-right: 5px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .winner-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.85rem;
+        }
+
+        .winner-row:last-child {
+            border-bottom: none;
+        }
+
+        .winner-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 0.8rem;
+        }
+
+        .verified-tag {
+            color: var(--accent-green);
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+
+        /* Footer & Links */
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: var(--secondary);
+            text-decoration: underline;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Floating Toast Notification */
+        .toast-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            border-left: 4px solid var(--accent-green);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            padding: 12px 18px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.82rem;
+            z-index: 800;
+            transform: translateX(-150%);
+            transition: transform 0.5s ease;
+        }
+
+        .toast-notification.show {
+            transform: translateX(0);
+        }
+
+        /* Modal / Pop-up Styling */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-box {
+            background: #ffffff;
+            max-width: 550px;
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 85vh;
+        }
+
+        .modal-header {
+            background: var(--secondary);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            line-height: 1;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .close-modal:hover {
+            opacity: 1;
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            font-size: 0.88rem;
+            color: var(--text-main);
+            text-align: left;
+            line-height: 1.65;
+        }
+
+        .modal-body h4 {
+            color: var(--secondary);
+            margin-top: 14px;
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .modal-body h4:first-child {
+            margin-top: 0;
+        }
+
+        .modal-body p {
+            margin-bottom: 10px;
+            color: var(--text-muted);
+        }
+
+        .modal-footer {
+            padding: 12px 20px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            text-align: right;
+        }
+
+        .modal-close-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .modal-close-btn:hover {
+            background: var(--primary);
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.6rem; }
+            .cta-btn { font-size: 1.1rem; padding: 16px 20px; }
+            .toast-notification { left: 10px; right: 10px; bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Urgency Countdown Header -->
+    <div class="top-bar">
+        <i class="fas fa-bolt"></i> Limited Time Event! Offer Expires In: <span id="timer">04:59</span>
+    </div>
+
+    <div class="container">
+        <!-- Main Offer Card -->
+        <div class="promo-card">
+            <div class="badge"><i class="fas fa-check-circle"></i> Verified Rewards Program</div>
+            <h1>Claim Your Exclusive <span>Reward & Gift Card</span> Today!</h1>
+            <p class="subtitle">You have been selected to participate in our daily giveaway event. Complete a quick verification step to unlock your reward.</p>
+
+            <!-- Visual Box -->
+            <div class="reward-showcase">
+                <i class="fas fa-gift gift-icon"></i>
+                <div class="reward-title">Mystery Reward Package</div>
+                <div class="spots-left">Only 7 Rewards Remaining Today!</div>
+                <div class="progress-container">
+                    <div class="progress-bar"></div>
+                </div>
+            </div>
+
+            <!-- Primary CTA Button with OGAds Link -->
+            <a href="https://trckapp.org/cl/i/5n7q23" id="offerBtnTop" class="cta-btn ogads-offer-btn" target="_blank" rel="noopener noreferrer" onclick="this.href=window.getOfferLink();">
+                Claim Reward Now <i class="fas fa-arrow-right"></i>
+            </a>
+
+            <div class="trust-note">
+                <i class="fas fa-shield-alt"></i> 100% Free Entry • No Purchase Required • Instant Access
+            </div>
+        </div>
+
+        <!-- 3 Simple Steps -->
+        <div class="steps-section">
+            <h2>How To Claim Your Reward</h2>
+            <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-text">
+                    <h3>Click "Claim Reward Now"</h3>
+                    <p>Tap the button above to proceed to the official reward verification portal.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-text">
+                    <h3>Complete Quick Verification</h3>
+                    <p>Finish 1 or 2 simple sponsor tasks/surveys to confirm you are a real user.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-text">
+                    <h3>Receive Your Reward</h3>
+                    <p>Once verified, follow the final instructions to get your prize delivered.</p>
+                </div>
+            </div>
+
+            <!-- Secondary CTA Button -->
+            <a href="https://trckapp.org/cl/i/5n7q23" id="offerBtnBottom" class="cta-btn ogads-offer-btn" style="margin-top: 20px; margin-bottom: 0;" target="_blank" rel="noopener noreferrer" onclick="this.href=window.getOfferLink();">
+                Start Verification <i class="fas fa-chevron-right"></i>
+            </a>
+        </div>
+
+        <!-- Social Proof / Recent Claimers -->
+        <div class="winners-box">
+            <div class="winners-header">
+                <span><span class="live-dot"></span> Recent Reward Claimers</span>
+                <span style="color: var(--text-muted); font-weight: 400;">Updated Live</span>
+            </div>
+            <div class="winner-row">
+                <div class="winner-info">
+                    <div class="avatar">JD</div>
+                    <div>
+                        <strong>John D.</strong> • United States<br>
+                        <span style="color: var(--text-muted); font-size: 0.75rem;">Claimed $100 Gift Voucher</span>
+                    </div>
+                </div>
+                <div class="verified-tag"><i class="fas fa-check-circle"></i> Verified</div>
+            </div>
+            <div class="winner-row">
+                <div class="winner-info">
+                    <div class="avatar">SM</div>
+                    <div>
+                        <strong>Sarah M.</strong> • United Kingdom<br>
+                        <span style="color: var(--text-muted); font-size: 0.75rem;">Claimed Mystery Box Reward</span>
+                    </div>
+                </div>
+                <div class="verified-tag"><i class="fas fa-check-circle"></i> Verified</div>
+            </div>
+            <div class="winner-row">
+                <div class="winner-info">
+                    <div class="avatar">AK</div>
+                    <div>
+                        <strong>Alex K.</strong> • Canada<br>
+                        <span style="color: var(--text-muted); font-size: 0.75rem;">Claimed Digital Cash Reward</span>
+                    </div>
+                </div>
+                <div class="verified-tag"><i class="fas fa-check-circle"></i> Verified</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer with Modal Triggers -->
+    <footer>
+        <div class="footer-links">
+            <a onclick="openModal('privacy')">Privacy Policy</a>
+            <a onclick="openModal('terms')">Terms of Service</a>
+            <a onclick="openModal('disclaimer')">Disclaimer</a>
+            <a onclick="openModal('contact')">Contact Us</a>
+        </div>
+        <p><strong>Disclaimer:</strong> This promotional website is an independent rewards portal and is not affiliated with, endorsed by, or sponsored by any specific brand or trademark mentioned. Participation requires completing sponsor offers.</p>
+        <p style="margin-top: 8px;">&copy; 2026 Rewards Giveaway Portal. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Live Popup Toast -->
+    <div class="toast-notification" id="liveToast">
+        <i class="fas fa-gift" style="color: var(--primary); font-size: 1.4rem;"></i>
+        <div>
+            <strong id="toastName">Michael R.</strong> just unlocked a reward!<br>
+            <span style="color: var(--text-muted); font-size: 0.75rem;">Just now</span>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LEGAL POP-UP MODALS                        -->
+    <!-- ========================================== -->
+
+    <!-- 1. Privacy Policy Modal -->
+    <div class="modal-overlay" id="modal-privacy">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-shield"></i> Privacy Policy</h3>
+                <button class="close-modal" onclick="closeModal('privacy')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>1. Information We Collect</h4>
+                <p>When you visit our promotional portal, we may collect non-personal technical data such as your browser type, device information, IP address, and referral source to ensure proper offer availability in your region.</p>
+                
+                <h4>2. Third-Party Advertisers & Sponsors</h4>
+                <p>Our website connects users with third-party promotional offers, surveys, and giveaways. Once you click on a reward button and leave our site, any information you submit (such as email address or shipping details) is governed by the privacy policy of the respective sponsor or offer provider.</p>
+                
+                <h4>3. Cookies & Tracking Technologies</h4>
+                <p>We use standard cookies and tracking pixels to measure campaign performance, prevent fraudulent entries, and verify offer completions.</p>
+                
+                <h4>4. Data Security</h4>
+                <p>We do not sell, trade, or rent your personal identification information to unauthorized third parties.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-close-btn" onclick="closeModal('privacy')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Terms of Service Modal -->
+    <div class="modal-overlay" id="modal-terms">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-contract"></i> Terms of Service</h3>
+                <button class="close-modal" onclick="closeModal('terms')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>1. Eligibility</h4>
+                <p>Participation in this promotional giveaway is open only to individuals who are at least 18 years of age (or the age of majority in their jurisdiction). Void where prohibited by law.</p>
+                
+                <h4>2. Program Requirements</h4>
+                <p>To qualify for a reward or promotional item, users must complete the required sponsor verification tasks, surveys, or partner offers accurately and truthfully. Incomplete or fraudulent submissions will be disqualified.</p>
+                
+                <h4>3. Reward Availability</h4>
+                <p>Rewards are subject to availability and regional eligibility. We reserve the right to modify, suspend, or terminate any promotion at any time without prior notice.</p>
+                
+                <h4>4. Limitation of Liability</h4>
+                <p>This portal acts solely as a promotional directory. We are not responsible for technical issues, delivery delays, or disputes arising from third-party sponsor websites.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-close-btn" onclick="closeModal('terms')">I Understand</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Disclaimer Modal -->
+    <div class="modal-overlay" id="modal-disclaimer">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-circle"></i> Legal Disclaimer</h3>
+                <button class="close-modal" onclick="closeModal('disclaimer')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>Independent Promotional Portal</h4>
+                <p>This website is an independent rewards and sweepstakes aggregator. We are not affiliated with, endorsed by, or officially connected with any retail brand, gift card issuer, or electronics manufacturer displayed or referenced on partner pages.</p>
+                
+                <h4>Affiliate & Sponsor Disclosure</h4>
+                <p>This site contains promotional links. When you complete sponsor offers through our portal, we may receive compensation from our advertising partners at zero extra cost to you.</p>
+                
+                <h4>No Purchase Necessary</h4>
+                <p>No purchase is necessary to enter or participate in our free promotional listings. However, some optional partner offers may require trial sign-ups or specific actions as clearly stated on their respective pages.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-close-btn" onclick="closeModal('disclaimer')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Contact Us Modal -->
+    <div class="modal-overlay" id="modal-contact">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fas fa-envelope"></i> Contact Support</h3>
+                <button class="close-modal" onclick="closeModal('contact')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>Need Assistance?</h4>
+                <p>If you have questions regarding your reward status, verification steps, or general inquiries about our promotional listings, our support team is here to help.</p>
+                
+                <h4>Support Email</h4>
+                <p><strong>Email:</strong> support@rewardsgiveawayportal.com</p>
+                
+                <h4>Response Time</h4>
+                <p>Please allow 24 to 48 business hours for a response. Be sure to include the date of your entry and the specific offer name you participated in.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-close-btn" onclick="closeModal('contact')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // 1. Countdown Timer Script (5 Minutes)
+        let timeInSeconds = 299; // 4:59
+        const timerDisplay = document.getElementById('timer');
+
+        setInterval(() => {
+            let minutes = Math.floor(timeInSeconds / 60);
+            let seconds = timeInSeconds % 60;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            timerDisplay.textContent = `0${minutes}:${seconds}`;
+            
+            if (timeInSeconds > 0) {
+                timeInSeconds--;
+            } else {
+                timeInSeconds = 299;
+            }
+        }, 1000);
+
+        // 2. Live Recent Claimer Popup Script
+        const names = ["Emma W.", "David L.", "Sophia R.", "Chris T.", "Olivia B.", "Daniel H."];
+        const toast = document.getElementById('liveToast');
+        const toastName = document.getElementById('toastName');
+
+        setInterval(() => {
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            toastName.textContent = randomName;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }, 9000);
+
+        // 3. Modal Pop-up Open & Close Functions
+        function openModal(type) {
+            const modal = document.getElementById('modal-' + type);
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            }
+        }
+
+        function closeModal(type) {
+            const modal = document.getElementById('modal-' + type);
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            }
+        }
+
+        // Close modal if user clicks outside the box
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
